@@ -1,0 +1,92 @@
+# Sustainable Edge Computing Model - Configuration Example
+# Copy this file to config.yaml and customize for your deployment
+
+# Node identification
+node_id: "edge-node-01"
+location: "Agricultural Research Station, Zimbabwe"
+timezone: "Africa/Harare"
+
+# Energy Management Configuration
+energy:
+  # Solar panel specifications
+  solar_panel_capacity_watts: 1000.0  # Maximum solar generation capacity
+  solar_efficiency: 0.85  # Panel efficiency (0-1)
+
+  # Battery specifications
+  battery_capacity_wh: 5000.0  # Total battery capacity in watt-hours
+  battery_min_charge_percent: 20.0  # Minimum safe battery level
+  battery_max_charge_percent: 95.0  # Maximum charge level
+  battery_efficiency: 0.90  # Charging/discharging efficiency
+
+  # Energy management
+  energy_buffer_percent: 15.0  # Reserve buffer for critical operations
+
+# Compute Resources Configuration
+compute:
+  cpu_cores: 8  # Number of CPU cores available
+  memory_mb: 16384  # Total RAM in megabytes (16GB)
+  storage_gb: 500  # Total storage in gigabytes
+
+  # Resource limits
+  max_cpu_utilization: 85.0  # Maximum CPU usage percentage
+  max_memory_utilization: 90.0  # Maximum memory usage percentage
+  min_available_storage_gb: 50.0  # Minimum free storage required
+
+# Workload Scheduler Configuration
+scheduler:
+  scheduling_interval_seconds: 30  # How often to run scheduling decisions
+  max_queue_size: 100  # Maximum workloads in queue
+  max_concurrent_tasks: 5  # Maximum simultaneous workloads
+
+  # Priority weights for scheduling
+  priority_weights:
+    CRITICAL: 1.0
+    HIGH: 0.7
+    MEDIUM: 0.4
+    LOW: 0.2
+
+  # Features
+  enable_energy_aware_scheduling: true  # Consider energy availability
+  enable_network_optimization: true  # Optimize network usage
+
+# Thermal Management Configuration
+thermal:
+  # Temperature thresholds (Celsius)
+  max_temperature_celsius: 65.0  # Critical temperature limit
+  warning_temperature_celsius: 55.0  # Warning threshold
+  optimal_temperature_celsius: 35.0  # Target operating temperature
+  cooling_threshold_celsius: 50.0  # Start cooling at this temperature
+
+  # Monitoring
+  thermal_monitoring_interval_seconds: 60  # Temperature check frequency
+
+  # Cooling system
+  enable_passive_cooling: true  # Use natural ventilation
+  enable_active_cooling: true  # Use fans/active cooling
+
+# Network Configuration
+network:
+  max_bandwidth_mbps: 10.0  # Maximum available bandwidth
+  bandwidth_reservation_percent: 10.0  # Reserve for critical traffic
+
+  # Data optimization
+  enable_data_compression: true  # Compress data transfers
+  compression_threshold_mb: 10.0  # Compress files larger than this
+  max_upload_size_mb: 100.0  # Maximum single upload size
+
+  # Connection settings
+  connection_timeout_seconds: 30
+
+# Monitoring Configuration
+monitoring:
+  enable_metrics_collection: true
+  metrics_interval_seconds: 60  # Collect metrics every minute
+
+  # Prometheus export (optional)
+  enable_prometheus_export: false
+  prometheus_port: 9090
+
+  # Logging
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  log_file: "logs/edge_node.log"
+  retention_days: 30  # Keep logs for 30 days
